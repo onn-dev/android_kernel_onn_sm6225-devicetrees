@@ -20,6 +20,11 @@ dtbo-$(CONFIG_ARCH_KALAMA) += display/trustedvm-kalama-sde-display-mtp-overlay.d
 		  display/trustedvm-kalama-sde-display-atp-overlay.dtbo
 endif
 
+dtbo-$(CONFIG_ARCH_BENGAL) += display/bengal-sde.dtbo \
+			display/bengal-sde-display-idp-overlay.dtbo \
+			display/bengal-sde-display-qrd-overlay.dtbo \
+			display/bengal-sde-display-idp-nopmi-overlay.dtbo
+
 ifeq ($(CONFIG_ARCH_SA8155), y)
 dtbo-y += display/sa8155-adp-star-display.dtbo
 endif
@@ -57,7 +62,11 @@ dtbo-$(CONFIG_ARCH_MONACO) += display/monaco-sde.dtbo \
 
 dtbo-$(CONFIG_ARCH_TRINKET) += display/trinket-sde.dtbo \
 		display/trinket-sde-display-iot-idp-overlay.dtbo \
-		display/trinket-sde-display-iot-dp-idp-overlay.dtbo
+		display/trinket-sde-display-iot-dp-idp-overlay.dtbo \
+		display/trinket-sde-display-iot-dp-usbc-idp-overlay.dtbo
+
+dtbo-$(CONFIG_ARCH_SCUBA) += display/scuba-iot-sde.dtbo \
+                display/scuba-iot-sde-display-idp-overlay.dtbo
 
 always-y    := $(dtb-y) $(dtbo-y)
 subdir-y    := $(dts-dirs)

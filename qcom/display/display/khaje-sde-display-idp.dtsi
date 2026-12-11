@@ -39,6 +39,34 @@
 	qcom,mdss-dsi-bl-max-level = <4095>;
 	qcom,platform-reset-gpio = <&tlmm 82 0>;
 };
+/*add for LCM*/
+&dsi_jd9366tc_jt_v2_video {
+	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_no_labibb>;
+	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_pwm";
+	pwms = <&pm6125_pwm 0 0>;
+	qcom,bl-pmic-pwm-period-usecs = <50>;
+	qcom,mdss-dsi-bl-min-level = <1>;
+	qcom,mdss-dsi-bl-max-level = <4095>;
+	qcom,platform-reset-gpio = <&tlmm 82 0>;
+	qcom,platform-panel-vddp-gpio = <&tlmm 67 0>;
+    	qcom,platform-panel-veen-gpio = <&tlmm 66 0>;
+};
+/*add for LCM*/
+
+/*add for t305 LCM*/
+&dsi_ft8201p_boe_video {
+	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_no_labibb>;
+	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_pwm";
+	pwms = <&pm6125_pwm 0 0>;
+	qcom,bl-pmic-pwm-period-usecs = <50>;
+	qcom,mdss-dsi-bl-min-level = <1>;
+	qcom,mdss-dsi-bl-max-level = <4095>;
+	qcom,platform-reset-gpio = <&tlmm 82 0>;
+	qcom,platform-panel-vddp-gpio = <&tlmm 67 0>;
+    	qcom,platform-panel-veen-gpio = <&tlmm 66 0>;
+};
+/*add for t305 LCM*/
+
 
 &dsi_sim_vid {
 	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_no_labibb>;
@@ -47,54 +75,50 @@
 };
 
 &sde_dsi {
-	qcom,dsi-default-panel = <&dsi_td4330_truly_v2_video>;
+	qcom,dsi-default-panel = <&dsi_ft8201p_boe_video>;
 };
 
 &qupv3_se2_i2c {
 	status = "okay";
-	qcom,i2c-touch-active="synaptics,tcm-i2c";
-
-	synaptics_tcm@20 {
-		compatible = "synaptics,tcm-i2c";
-		reg = <0x20>;
-		interrupt-parent = <&tlmm>;
-		interrupts = <80 0x2008>;
-		pinctrl-names = "pmx_ts_active","pmx_ts_suspend",
-			"pmx_ts_release";
-		pinctrl-0 = <&ts_int_active &ts_reset_active>;
-		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
-		pinctrl-2 = <&ts_release>;
-		synaptics,irq-gpio = <&tlmm 80 0x2008>;
-		synaptics,irq-on-state = <0>;
-		synaptics,reset-gpio = <&tlmm 86 0x00>;
-		synaptics,reset-on-state = <0>;
-		synaptics,reset-active-ms = <20>;
-		synaptics,reset-delay-ms = <200>;
-		synaptics,power-delay-ms = <200>;
-		synaptics,ubl-i2c-addr = <0x20>;
-		synaptics,extend_report;
-		synaptics,firmware-name = "synaptics_firmware_k.img";
-
-		panel = <&dsi_td4330_truly_v2_video &dsi_td4330_truly_v2_cmd>;
-	};
-
-	novatek@62 {
-		compatible = "novatek,NVT-ts";
-		reg = <0x62>;
+	
+	/* add for LCM bias */
+    ocp2131@3e {
 		status = "ok";
+		compatible = "ti,ocp2131";
+		clock-frequency = <100000>;
+		reg = <0x3e>;
+	};
+/* add for LCM bias */
+};
+&qupv3_se5_spi {
+	status = "okay";
+/*	qcom,spi-touch-active="focaltech,fts";	*/
+	touch@0 {
+		compatible = "jadard,jdcommon", "focaltech,fts";
+		reg = <0>;
+		status = "ok";
+		spi-max-frequency = <6000000>;
 
 		interrupt-parent = <&tlmm>;
 		interrupts = <80 0x2008>;
-		pinctrl-names = "pmx_ts_active","pmx_ts_suspend",
-			"pmx_ts_release";
+		jadard,panel-sense-nums = <22 36>;
+		jadard,panel-coords = <0 800 0 1280>;
+		jadard,panel-max-points = <10>;
+		jadard,int-is-edge = <1>;
+		jadard,irq-gpio = <&tlmm 80 0x2008>;
+		jadard,rst-gpio = <&tlmm 86 0x00>;
+
+		focaltech,reset-gpio = <&tlmm 86 0x00>; 
+		focaltech,irq-gpio = <&tlmm 80 0x2008>; 	
+		focaltech,max-touch-number = <10>;
+		focaltech,touch-type = "primary";
+		focaltech,display-coords =  <0 0 1000 1524>;			
+		pinctrl-names = "pmx_ts_active","pmx_ts_suspend","pmx_ts_release";
 		pinctrl-0 = <&ts_int_active &ts_reset_active>;
 		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
 		pinctrl-2 = <&ts_release>;
 
-		novatek,reset-gpio = <&tlmm 86 0x00>;
-		novatek,irq-gpio = <&tlmm 80 0x2008>;
-
-		panel = <&dsi_nt36672e_fhd_plus_90hz_video
-			&dsi_nt36672e_fhd_plus_120hz_video>;
+		panel = <&dsi_jd9366tc_jt_v2_video &dsi_ft8201p_boe_video>;
 	};
+
 };
