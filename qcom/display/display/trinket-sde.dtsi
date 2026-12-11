@@ -421,6 +421,11 @@
 		};
 	};
 
+
+	ext_disp: qcom,msm-ext-disp {
+		compatible = "qcom,msm-ext-disp";
+	};
+
 	sde_dp: qcom,dp_display@5e90000 {
 		status = "disabled";
 		cell-index = <0>;
@@ -431,6 +436,7 @@
 		vdda-3p1-supply = <&pm6125_l15>;
 		hpd-pwr-supply = <&pm6125_l9>;
 		gdsc-supply = <&mdss_core_gdsc>;
+		qcom,ext-disp = <&ext_disp>;
 
 		qcom,pll-revision = "14nm";
 
