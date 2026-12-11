@@ -13,8 +13,6 @@
 		"AMIC3", "MIC BIAS3",
 		"AMIC3", "Analog Mic3",
 		"AMIC3", "MIC BIAS3",
-		"AMIC4", "Analog Mic4",
-		"AMIC4", "MIC BIAS3",
 		"IN1_HPHL", "HPHL_OUT",
 		"IN2_HPHR", "HPHR_OUT",
 		"IN3_AUX", "AUX_OUT",

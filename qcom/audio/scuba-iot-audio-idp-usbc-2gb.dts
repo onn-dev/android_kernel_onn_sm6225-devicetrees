@@ -1,0 +1,22 @@
+/dts-v1/;
+/plugin/;
+
+#include "scuba-audio-overlay.dtsi"
+/ {
+	model = "Qualcomm Technologies, Inc. Scuba IOT IDP USBC Audio 2GB DDR";
+	compatible = "qcom,scuba-idp", "qcom,scuba-iot", "qcom,idp";
+	qcom,msm-id = <473 0x10000>;
+	qcom,board-id = <34 0x401>;
+};
+
+&scuba_snd {
+        qcom,msm-mbhc-usbc-audio-supported = <1>;
+        qcom,msm-mbhc-hphl-swh = <1>;
+        qcom,msm-mbhc-gnd-swh = <1>;
+};
+
+/*&adsp_loader {
+        adsp-fuse-not-supported = <1>;
+        adsp-fw-name = "adsp2";
+};*/
+
