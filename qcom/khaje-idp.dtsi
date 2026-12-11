@@ -108,54 +108,374 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&usb_eldo9>;
 	};
+
+	usb_upm7610: rt-pd-manager {
+        	compatible = "richtek,rt-pd-manager";
+    	};
+
+	tn_charger: tn_charger {
+		compatible = "tn,charger";
+		gauge = <&cw221X>;//sm5602
+		charger = <&tn_switch_charger>;
+
+		algorithm_name = "Basic";
+		/*dual charger switch*/
+		charger_configuration= <0>;
+
+		/* common */
+		battery_cv = <4350000>;
+		max_charger_voltage = <6500000>;
+		min_charger_voltage = <4600000>;
+
+		/* sw jeita */
+		/* enable_vbat_mon = <1>; */
+		enable_sw_jeita;
+		jeita_temp_above_t4_cv = <4100000>;
+		jeita_temp_t3_to_t4_cv = <4100000>;
+		jeita_temp_t2_to_t3_cv = <4350000>;
+		jeita_temp_t1_to_t2_cv = <4350000>;
+		jeita_temp_t0_to_t1_cv = <4350000>;
+		jeita_temp_below_t0_cv = <4350000>;
+
+		jeita_temp_above_t4_icurrent = <0>;
+		jeita_temp_t3_to_t4_icurrent = <2000000>;
+		jeita_temp_t2_to_t3_icurrent = <2000000>;
+		jeita_temp_t1_to_t2_icurrent = <1000000>;
+		jeita_temp_t0_to_t1_icurrent = <0>;
+		jeita_temp_below_t0_icurrent = <0>;
+
+		temp_t4_thres = <55>;
+		temp_t4_thres_minus_x_degree = <53>;
+		temp_t3_thres = <45>;
+		temp_t3_thres_minus_x_degree = <43>;
+		temp_t2_thres = <15>;
+		temp_t2_thres_plus_x_degree = <17>;
+		temp_t1_thres = <0>;
+		temp_t1_thres_plus_x_degree = <2>;
+		temp_t0_thres = <0>;
+		temp_t0_thres_plus_x_degree = <2>;
+		temp_neg_10_thres = <0>;
+
+
+		/* battery temperature protection */
+		enable_min_charge_temp;
+		min_charge_temp = <0>;
+		min_charge_temp_plus_x_degree = <2>;
+		max_charge_temp = <55>;
+		max_charge_temp_minus_x_degree = <53>;
+
+		/* charging current */
+		usb_charger_current = <500000>;
+		ac_charger_current = <2000000>;
+		ac_charger_input_current = <2000000>;
+		charging_host_charger_current = <1500000>;
+
+		/* dynamic mivr */
+		enable_dynamic_mivr;
+		min_charger_voltage_1 = <4400000>;
+		min_charger_voltage_2 = <4200000>;
+		max_dmivr_charger_current = <1800000>;
+
+		/* fast charging algo support indicator */
+		//enable_fast_charging_indicator;
+
+		/*dual charger current ratio*/
+		//enable_fast_charging_current_ratio;
+		//fast_charging_current_ratio_numerator = <2>;
+		//fast_charging_current_ratio_denominator = <3>;
+
+		/*exit fast charger threshold*/
+		fastchg_start_tbat = <15>;
+		fastchg_stop_tbat = <45>;
+		fastchg_ichg_level_threshold = <1000000>; /* mA */
+		fastchg_stop_battery_soc = <90>;
+
+		/*smart battery cv*/
+		bat_longlife_cv = <4224000>; /* 4256000mV */
+
+		/* cc compensation voltage */
+		bat_cmp_cv = <32000>;
+
+		/*thermal fastchg ibat current limit*/
+		qcom,fastchg_ext_therm_current_limit = <2000000 1800000 1600000 1400000 1200000 1000000 800000 600000 400000 200000>;/* mA */
+	};
+
 };
 
 &usb_qmp_dp_phy {
 	vdd-supply = <&vdda_usb_ss_dp_core>;
 };
 
-&qupv3_se1_i2c {
-	awinic@64 {
-		compatible = "awinic,aw2016_led";
-		reg = <0x64>;
-
-		awinic,red {
-			awinic,name = "red";
-			awinic,id = <0>;
-			awinic,imax = <2>;
-			awinic,led-current = <3>;
-			awinic,max-brightness = <255>;
-			awinic,rise-time-ms = <6>;
-			awinic,hold-time-ms = <0>;
-			awinic,fall-time-ms = <6>;
-			awinic,off-time-ms = <4>;
+&tlmm{
+	sc8960x_gpio_pins: sc8960x_gpio_pins {
+		mux {
+			pins = "gpio25";
+			function = "gpio";
 		};
-
-		awinic,green {
-			awinic,name = "green";
-			awinic,id = <1>;
-			awinic,imax = <2>;
-			awinic,led-current = <3>;
-			awinic,max-brightness = <255>;
-			awinic,rise-time-ms = <6>;
-			awinic,hold-time-ms = <0>;
-			awinic,fall-time-ms = <6>;
-			awinic,off-time-ms = <4>;
+		config {
+			pins = "gpio25";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
 		};
-
-		awinic,blue {
-			awinic,name = "blue";
-			awinic,id = <2>;
-			awinic,imax = <2>;
-			awinic,led-current = <3>;
-			awinic,max-brightness = <255>;
-			awinic,rise-time-ms = <6>;
-			awinic,hold-time-ms = <0>;
-			awinic,fall-time-ms = <6>;
-			awinic,off-time-ms = <4>;
-		};
-
 	};
+	cw221x_irq_pins: cw221x_irq_pins {
+		mux {
+			pins = "gpio27";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio27";
+			drive-strength = <2>;
+			bias-disable;
+			input-enable;
+		};
+	};
+	upm7610_int_default: upm7610_int_default {
+		mux {
+			pins = "gpio36";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio36";
+			bias-pull-up;
+			input-enable;
+		};
+	};
+};
+
+
+&qupv3_se0_i2c {
+	status = "okay";
+		tn_switch_charger: tn_switch_charger {
+		compatible = "sc,sc89601d", "sgm,sgm41515d";
+		reg = <0x6B>;
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <&sc8960x_gpio_pins>;
+		eint_name = "chr_stat";
+		interrupt-parent = <&tlmm>;
+		interrupts = <25 0>;
+
+		irq-gpio = <&tlmm 25 0>;
+		chg-en-gpio = <&tlmm 19 0>;
+
+		sc8960x,charger_name = "primary_chg";
+
+		dpdm-supply = <&usb2_phy0>;
+
+		sc8960x,pfm-dis = <0>;           /*0: enable, 1: disable*/
+		sc8960x,vsys-min = <5>;          /*0: 2.6V, 1: 2.8V, 2: 3.0V, 3: 3.2V, 4: 3.4V,
+						   5: 3.5V, 6: 3.6V, 7: 3.7V*/
+		sc8960x,vbat-low-otg = <0>;      /*0: 2.8V, 1: 2.5V*/
+		sc8960x,ipre-chg = <2>;          /*60 + val * 60, unit:mA*/
+		sc8960x,itermination = <2>;      /*60 + val * 60, unit:mA*/
+		sc8960x,vbat-volt = <44>;        /*3848 + val * 8, unit:mV*/
+		sc8960x,top-off-timer = <0>;     /*0: dis, 1: 15min, 2: 20min 3: 45min*/
+		sc8960x,vrechg-volt = <0>;       /*0: 100mV, 1: 200mV*/
+		sc8960x,en-termination = <1>;    /*0: disable, 1: enable*/
+		sc8960x,wdt-timer = <0>;         /*0: disable, 1: 40s, 2: 80s, 3: 160s*/
+		sc8960x,en-chg-saft-timer = <1>; /*0: disable, 1: enable*/
+		sc8960x,charge-timer = <1>;      /*0: 5hrs, 1: 10hrs*/
+		sc8960x,vac-ovp = <3>;           /*0: 5.8V, 1: 6.4V, 2: 11V, 3: 14.2V*/
+		sc8960x,iboost = <1>;            /*0: 0.5A, 1: 1.2A*/
+		sc8960x,vboost = <12>;           /*3900 + val * 100, unit:mV*/
+		sc8960x,vindpm-track = <0>;      /*0: disable, 1:200mV, 2:250mV, 3:300mV*/
+		sc8960x,vindpm-int-mask = <1>;   /*0: not mask, 1: mask*/
+		sc8960x,iindpm-int-mask = <1>;   /*0: not mask, 1: mask*/
+		sc8960x,vpre-to-cc = <0>;        /*0: 3V, 1: 2.8V*/
+		sc8960x,auto-dpdm-en = <0>;      /*0: disable, 1: enable*/
+		sc8960x,ntc-pin-dis = <1>;       /*0: enable, 1: disable*/
+		sc8960x,support-otgcc-2A = <1>;  /*0: disable, 1: enable*/
+	};
+
+};
+
+&qupv3_se1_i2c {
+	status = "okay";
+		cw221X: cw221X {
+		compatible = "cellwise,cw221X";
+		reg = <0x64>;
+		ic_Information = "cw2217";
+		pinctrl-names = "default";
+		pinctrl-0 = <&cw221x_irq_pins>;
+	};
+
+};
+&qupv3_se2_i2c {
+        status = "okay";
+
+	aw35615@24 {
+		compatible = "awinic,aw35615";
+		reg = <0x24>;
+		//pinctrl-names = "default";
+		//pinctrl-0 = <&upm7610_int_default>;
+		interrupt-parent = <&tlmm>;
+		awinic,int_n = <&tlmm 36 0>;
+		aw35615,snk_pdo_size = <1>; /* set sink pdo num*/
+		aw35615,snk_pdo_vol = <5000>; /* set sink pdo voltage mV*/
+		aw35615,snk_pdo_cur = <2000>; /* set sink pdo current mA*/
+		aw35615,src_pdo_size = <1>; /* set source pdo num*/
+		aw35615,src_pdo_vol = <5000>; /* set source pdo voltage mV*/
+		aw35615,src_pdo_cur = <1000>; /* set source pdo current mA*/
+		aw35615,snk_tog_time = <0x38>; /* set toggle sink time */
+		aw35615,src_tog_time = <0x24>; /* set toggle source time */
+		aw35615,port_id = <0>; /* drp port */
+		/*      status = "okay"; okay/disable */
+		status = "okay";
+	};
+
+	upm7610@60 {
+		compatible = "up,upm7610";
+		reg = <0x60>;
+		status = "okay";
+		rt-tcpc,name = "type_c_port0"; /* tcpc_device's name */
+		rt-tcpc,role_def = <5>; /* 0: Unknown, 1: SNK, 2: SRC */
+					/* 3: DRP, 4: Try.SRC, 5: Try.SNK */
+		rt-tcpc,rp_level = <0>; /* 0: Default, 1: 1.5, 2: 3.0 */
+		rt-tcpc,vconn_supply  = <0>;  /* 0: Never, 1: Always, */
+					      /* 2: EMarkOnly, 3: StartOnly */
+		rt-tcpc,notifier_supply_num = <3>;
+		rt-tcpc,disable_pe = <1>;
+		upm7610pd,intr_gpio = <&tlmm 36 0x00>;
+		upm7610pd,intr_gpio_num = <36>;
+		pinctrl-names =  "default";
+		pinctrl-0 = <&upm7610_int_default>;
+		pd-data {
+			pd,vid = <0x362f>;
+			pd,pid = <0x7610>;
+			pd,source-cap-ext = <0x7610362f 0x00000000 0x00000000
+					     0x00000000 0x00000000 0x02000000>;
+			pd,mfrs = "UnisemipowerTCPC";
+
+			/*
+			 *	VSAFE5V = 0, MAX_POWER = 1, CUSTOM = 2,
+			 *	MAX_POWER_LV = 0x21, MAX_POWER_LVIC = 0x31
+			 *	MAX_POWER_HV = 0x41, MAX_POWER_HVIC = 0x51
+			 */
+			pd,charging_policy= <0x31>;
+
+			/*
+			 * Fixed 5V, 500 mA <0x00019032>
+			 * Fixed 5V, 1A <0x00019064>
+			 * Fixed 5V, 2A <0x000190c8>
+			 * Fixed 5V, 3A <0x0001912c>
+			 * Fixed 9V, 500 mA <0x0002d032>
+			 * Fixed 9V, 1A <0x0002d064>
+			 * Fixed 9V, 2A <0x0002d0c8>
+			 * Fixed 9V, 3A <0x0002d12c>
+			 * Variable 5-9V, 1A <0x8642d064>
+			 * Variable 5-9V, 2A <0x8642d0c8>
+			 * Variable 5-9V, 3A <0x8642d12c>
+			 * PPS 3V~5.9V, 3A <0xC0761E3C>
+			 */
+			pd,source-pdo-size = <1>;
+			pd,source-pdo-data = <0x00019064>;
+			pd,sink-pdo-size = <2>;
+			pd,sink-pdo-data = <0x000190c8 0x0002d0c8>;
+
+			/*
+			 * No DP, host + device
+			 *	pd,id-vdo-size = <6>;
+			 *	pd,id-vdo-data = <0xd14029cf 0x0 0x17110000
+						  0x41800000 0x0 0x21800000>;
+			 * With DP
+			 *	pd,id-vdo-size = <6>;
+			 *	pd,id-vdo-data = <0xd54029cf 0x0 0x17110000
+						  0x41800000 0x0 0x21800000>;
+			 */
+
+			pd,id-vdo-size = <6>;
+			pd,id-vdo-data = <0xd140362f 0x0 0x76100000
+					  0x41800000 0x0 0x21800000>;
+
+			bat,nr = <1>;
+			pd,country_nr = <0>;
+
+			bat-info0 {
+				bat,vid = <0x362f>;
+				bat,pid = <0x7610>;
+				bat,mfrs = "bat1";
+				bat,design_cap = <3000>;
+			};
+
+			//bat-info1 {
+			//	bat,vid = <0x8abc>;
+			//	bat,pid = <0x5234>;
+			//	bat,mfrs = "bat2";
+			//	bat,design_cap = <4000>;
+			//};
+
+			//country0 {
+			//	pd,country_code = <0x5457>;
+			//	pd,country_len = <2>; /* max len = 26 */
+			//	pd,country_data = <0xff 0xff>;
+			//};
+
+			//country1 {
+			//	pd,country_code = <0x5553>;
+			//	pd,country_len = <3>; /* max len = 26 */
+			//	pd,country_data = <0xf1 0xf2 0xf3>;
+			//};
+		};
+		dpm_caps {
+			local_dr_power;
+			local_dr_data;
+			//local_ext_power;
+			local_usb_comm;
+			//local_usb_suspend;
+			//local_high_cap;
+			//local_give_back;
+			local_no_suspend;
+			local_vconn_supply;
+
+			//attemp_discover_cable_dfp;
+			attemp_enter_dp_mode;
+			attemp_discover_cable;
+			attemp_discover_id;
+
+			/* 0: disable, 1: prefer_snk, 2: prefer_src */
+			pr_check = <0>;
+			//pr_reject_as_source;
+			//pr_reject_as_sink;
+			//pr_check_gp_source;
+			//pr_check_gp_sink;
+
+			/* 0: disable, 1: prefer_ufp, 2: prefer_dfp */
+			dr_check = <0>;
+			//dr_reject_as_dfp;
+			//dr_reject_as_ufp;
+		};
+		displayport {
+			/* connection type = "both", "ufp_d", "dfp_d" */
+			1st_connection = "dfp_d";
+			2nd_connection = "dfp_d";
+			signal,dp_v13;
+			//signal,dp_gen2;
+			//usbr20_not_used;
+			typec,receptacle;
+			ufp_d {
+				//pin_assignment,mode_a;
+				//pin_assignment,mode_b;
+				//pin_assignment,mode_c;
+				//pin_assignment,mode_d;
+				//pin_assignment,mode_e;
+			};
+			dfp_d {
+				//pin_assignment,mode_a;
+				//pin_assignment,mode_b;
+				pin_assignment,mode_c;
+				pin_assignment,mode_d;
+				pin_assignment,mode_e;
+				//pin_assignment,mode_f;
+			};
+		};
+	};
+};
+
+&usb0 {
+       extcon = <&tn_switch_charger>, <&usb_upm7610>, <&eud>;
 };
 
 &sdhc_1 {
@@ -193,7 +513,7 @@
 	pinctrl-0 = <&sdc2_on>;
 	pinctrl-1 = <&sdc2_off>;
 
-	cd-gpios = <&tlmm 88 GPIO_ACTIVE_LOW>;
+	cd-gpios = <&tlmm 88 GPIO_ACTIVE_HIGH>;
 	status = "ok";
 };
 
@@ -232,48 +552,3 @@
 	status = "ok";
 };
 
-&qupv3_se2_i2c {
-	status = "okay";
-	qcom,i2c-touch-active="synaptics,tcm-i2c";
-
-	synaptics_tcm@20 {
-		compatible = "synaptics,tcm-i2c";
-		reg = <0x20>;
-		interrupt-parent = <&tlmm>;
-		interrupts = <80 0x2008>;
-		pinctrl-names = "pmx_ts_active","pmx_ts_suspend",
-			"pmx_ts_release";
-		pinctrl-0 = <&ts_int_active &ts_reset_active>;
-		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
-		pinctrl-2 = <&ts_release>;
-		synaptics,irq-gpio = <&tlmm 80 0x2008>;
-		synaptics,irq-on-state = <0>;
-		synaptics,reset-gpio = <&tlmm 86 0x00>;
-		synaptics,reset-on-state = <0>;
-		synaptics,reset-active-ms = <20>;
-		synaptics,reset-delay-ms = <200>;
-		synaptics,power-delay-ms = <200>;
-		synaptics,ubl-i2c-addr = <0x20>;
-		synaptics,extend_report;
-		synaptics,firmware-name = "synaptics_firmware_k.img";
-
-	};
-
-	novatek@62 {
-		reg = <0x62>;
-		status = "ok";
-
-		interrupt-parent = <&tlmm>;
-		interrupts = <80 0x2008>;
-		pinctrl-names = "pmx_ts_active","pmx_ts_suspend",
-			"pmx_ts_release";
-		pinctrl-0 = <&ts_int_active &ts_reset_active>;
-		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
-		pinctrl-2 = <&ts_release>;
-
-		novatek,reset-gpio = <&tlmm 86 0x00>;
-		novatek,irq-gpio = <&tlmm 80 0x2008>;
-
-	};
-
-};

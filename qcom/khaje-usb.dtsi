@@ -43,6 +43,7 @@
 			 0x144 /* GSI_RING_BASE_ADDR_H */
 			 0x1a4>; /* GSI_IF_STS */
 		qcom,dwc-usb3-msm-tx-fifo-size = <21288>;
+		qcom,enable_host_slow_suspend;
 
 		interconnect-names = "usb-ddr", "usb-ipa", "ddr-usb";
 
@@ -135,8 +136,8 @@
 		reset-names = "phy_reset";
 		qcom,param-override-seq =
 			<0xa6 0x6c>,  /* override_x0 */
-			<0x85 0x70>,  /* override_x1 */
-			<0x16 0x74>;  /* override_x2 */
+			<0x0f 0x70>,  /* override_x1 */
+			<0x1c 0x74>;  /* override_x2 */
 	};
 
 	/* Primary USB port related QMP USB PHY */
