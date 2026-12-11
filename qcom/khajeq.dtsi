@@ -44,7 +44,3 @@
 	};
 
 };
-
-&ipa_hw {
-	status = "disabled";
-};

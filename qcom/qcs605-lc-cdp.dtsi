@@ -64,11 +64,11 @@
 	qcom,vdd-io-voltage-level = <1800000 2960000>;
 	qcom,vdd-io-current-level = <0 22000>;
 
-	pinctrl-names = "active", "sleep";
+	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&sdc2_on>;
 	pinctrl-1 = <&sdc2_off>;
 
 	cd-gpios = <&tlmm 116 0x1>;
 
-	status = "disabled";
+	status = "ok";
 };

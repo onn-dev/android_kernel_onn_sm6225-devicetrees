@@ -87,9 +87,10 @@
 };
 
 &L15A {
-	regulator-min-microvolt = <2700000>;
+	regulator-min-microvolt = <3000000>;
 	regulator-max-microvolt = <3544000>;
 	qcom,init-voltage = <3080000>;
+	regulator-always-on;
 };
 
 &L16A {

@@ -85,13 +85,13 @@
 	qcom,vdd-io-voltage-level = <1800000 2960000>;
 	qcom,vdd-io-current-level = <0 22000>;
 
-	pinctrl-names = "active", "sleep";
+	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&sdc2_on>;
 	pinctrl-1 = <&sdc2_off>;
 
 	cd-gpios = <&tlmm 116 0x1>;
 
-	status = "disabled";
+	status = "ok";
 };
 
 &soc {
@@ -110,50 +110,10 @@
 	extcon = <&extcon_usb1>;
 };
 
-&cdc_pdm_gpios {
-	status = "disabled";
-};
-
-&cdc_comp_gpios {
-	status = "disabled";
-};
-
-&cdc_dmic_gpios {
-	status = "disabled";
-};
-
-&cdc_sdw_gpios {
-	status = "disabled";
-};
-
-&wsa_spkr_en1 {
-	status = "disabled";
-};
-
-&wsa_spkr_en2 {
-	status = "disabled";
-};
-
 &qupv3_se8_spi {
 	status = "okay";
 };
 
-&wcd9xxx_intc {
-	status = "okay";
-};
-
-&wdsp_mgr {
-	status = "okay";
-};
-
-&wdsp_glink {
-	status = "okay";
-};
-
 &slim_aud {
-	status = "okay";
-};
-
-&dai_slim {
 	status = "okay";
 };
