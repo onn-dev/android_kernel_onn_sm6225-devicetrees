@@ -193,7 +193,7 @@
 			"RX_TX DEC1_INP", "TX DEC1 MUX",
 			"RX_TX DEC2_INP", "TX DEC2 MUX",
 			"RX_TX DEC3_INP", "TX DEC3 MUX",
-			"SpkrMono WSA_IN", "AUX",
+			//"SpkrMono WSA_IN", "AUX",
 			"TX SWR_INPUT", "WCD_TX_OUTPUT",
 			"VA SWR_INPUT", "VA_SWR_CLK",
 			"VA SWR_INPUT", "WCD_TX_OUTPUT",
@@ -208,20 +208,21 @@
 			"VA DMIC1", "VA MIC BIAS1",
 			"VA DMIC2", "VA MIC BIAS3",
 			"VA DMIC3", "VA MIC BIAS3";
-		qcom,msm-mbhc-usbc-audio-supported = <0>;
+		qcom,msm-mbhc-usbc-audio-supported = <1>;
+		fsa4480-i2c-handle = <&fsa4480>;
 		qcom,msm-mbhc-hphl-swh = <1>;
 		qcom,msm-mbhc-gnd-swh = <1>;
-		qcom,cdc-dmic01-gpios = <&cdc_dmic01_gpios>;
-		qcom,cdc-dmic23-gpios = <&cdc_dmic23_gpios>;
+		//qcom,cdc-dmic01-gpios = <&cdc_dmic01_gpios>;
+		//qcom,cdc-dmic23-gpios = <&cdc_dmic23_gpios>;
 
 		nvmem-cells = <&adsp_variant>;
 		nvmem-cell-names = "adsp_variant";
 
 		asoc-codec  = <&stub_codec>, <&bolero_cdc>,
-				<&wcd937x_codec> , <&wsa881x_i2c_e>;
+				<&wcd937x_codec>;
 		asoc-codec-names = "msm-stub-codec.1", "bolero-codec",
-				"wcd937x_codec", "wsa-codec0";
-		qcom,wsa-max-devs = <1>;
+				"wcd937x_codec";
+		qcom,wsa-max-devs = <0>;
 		//qcom,wsa-devs = <&wsa881x_i2c_e>;
 		qcom,wsa-aux-dev-prefix = "SpkrMono";
 		qcom,msm_audio_ssr_devs = <&audio_gpr>, <&lpi_tlmm>,
@@ -252,6 +253,7 @@
 };
 
 &qupv3_se1_i2c {
+	status = "okay";
 	wsa881x_i2c_e: wsa881x-i2c-codec@e {
 		compatible = "qcom,wsa881x-i2c-codec";
 		reg = <0x0e>;
@@ -260,12 +262,66 @@
 		qcom,wsa-analog-clk-gpio = <&wsa881x_analog_clk_gpio>;
 		qcom,wsa-analog-reset-gpio = <&wsa881x_analog_reset_gpio>;
 		qcom,wsa-prefix = "SpkrMono";
+		status = "disabled";
 	};
 
 	wsa881x_i2c_44: wsa881x-i2c-codec@44 {
 		compatible = "qcom,wsa881x-i2c-codec";
 		reg = <0x044>;
+		status = "disabled";
 	};
+
+        aw87xxx_pa@58 {
+                compatible = "awinic,aw87xxx_pa";
+                reg = <0x58>;
+                dev_index = <0>;
+//                reset-gpio= <&tlmm 15 0>;
+                aw-rx-topo-id = <0x1000ff01>;
+                aw-rx-port-id = <0x4000>;
+                status = "okay";
+        };
+
+        aw87xxx_pa@59 {
+                compatible = "awinic,aw87xxx_pa";
+                reg = <0x59>;
+                dev_index = <1>;
+                aw-rx-topo-id = <0x1000ff01>;
+                aw-rx-port-id = <0x4000>;
+                status = "okay";
+        };
+};
+
+&tlmm {
+        gpio_89_default: gpio_89_default {
+                mux {
+                        pins = "gpio89";
+                        function = "gpio";
+                };
+
+                config {
+                        pins = "gpio89";
+                        drive-strength = <8>;
+                        bias-disable = <0>;
+                        output-high;
+                };
+        };
+};
+
+
+&qupv3_se0_i2c {
+	status = "okay";
+        fsa4480: fsa4480@42 {
+                compatible = "qcom,fsa4480-i2c";
+                reg = <0x42>;
+                qcom,use-power-supply = <0>;
+                status = "okay";
+          //      #io-channel-cells = <1>;
+          //      io-channels = <&pm7250b_charger PSY_IIO_TYPEC_ACCESSORY_MODE>;
+          //      io-channel-names = "typec_mode";
+                usb-phy-ps-headset-gpio = <&tlmm 89 0>;
+                pinctrl-names = "default";
+                pinctrl-0 = <&gpio_89_default>;
+        };
 };
 
 &soc {

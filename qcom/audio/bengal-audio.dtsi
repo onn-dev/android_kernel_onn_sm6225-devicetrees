@@ -134,15 +134,6 @@
 		qcom,tdm-audio-intf = <0>;
 		qcom,wcn-btfm = <0>;
 		qcom,afe-rxtx-lb = <0>;
-		fsa4480-i2c-handle = <&fsa4480>;
-	};
-};
-
-&qupv3_se1_i2c {
-	status = "ok";
-	fsa4480: fsa4480@42 {
-		compatible = "qcom,fsa4480-i2c";
-		reg = <0x42>;
 	};
 };
 

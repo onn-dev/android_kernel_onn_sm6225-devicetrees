@@ -1,0 +1,11 @@
+/dts-v1/;
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include "scuba-audio.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Scubap IOT SoC";
+	compatible = "qcom,scubap-iot";
+	qcom,msm-id = <474 0x10000>;
+	qcom,board-id = <0 0>;
+};

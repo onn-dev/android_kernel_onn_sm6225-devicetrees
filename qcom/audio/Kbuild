@@ -44,6 +44,29 @@ dtbo-y +=  lemans-audio.dtbo
 endif
 endif
 
+ifeq ($(CONFIG_ARCH_BENGAL), y)
+dtbo-y += bengal-audio.dtbo \
+		bengal-audio-idp.dtbo \
+		bengal-audio-qrd.dtbo \
+		bengal-audio-idp-1gb.dtbo \
+		bengal-audio-idp-2gb.dtbo \
+		bengal-audio-idp-nopmi.dtbo \
+		bengal-audio-idp-usbc-1gb.dtbo \
+		bengal-audio-idp-usbc-2gb.dtbo \
+		bengal-audio-idp-usbc.dtbo \
+		bengalp-audio.dtbo \
+		bengalp-audio-idp.dtbo \
+		bengal-iot-audio.dtbo \
+		bengal-iot-audio-idp-overlay.dtbo \
+		bengal-iot-audio-idp-usbc-overlay.dtbo \
+		bengal-iot-audio-idp-2gb-overlay.dtbo \
+		bengal-iot-audio-idp-usbc-2gb-overlay.dtbo \
+		bengalp-iot-audio-idp-overlay.dtbo \
+		bengalp-iot-audio-idp-2gb-overlay.dtbo \
+		bengalp-iot-audio-idp-usbc-overlay.dtbo \
+		bengalp-iot-audio-idp-usbc-2gb-overlay.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_KHAJE), y)
 dtbo-y += khaje-audio.dtbo \
 		khaje-audio-idp.dtbo \
@@ -63,12 +86,19 @@ dtbo-y += khaje-audio.dtbo \
 		khaje-nowcd.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_SCUBA), y)
+dtbo-y += scuba-iot-audio.dtbo \
+		scuba-iot-audio-idp-2gb.dtbo \
+		scuba-iot-audio-idp-overlay.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_SDXPINN), y)
 dtbo-y +=  sdxpinn-audio.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_SDXBAAGHA), y)
 dtbo-y +=  sdxbaagha-audio.dtbo
+dtbo-y +=  sdxbaagha-audio-mtp.dtbo
 endif
 
 ifeq ($(TARGET_SUPPORT), sa410m)
