@@ -32,6 +32,14 @@
 };
 
 &thermal_zones {
+	pm6125-tz {
+		cooling-maps {
+			trip0_cpu0 {
+				cooling-device = <&CPU0 6 6>;
+			};
+		};
+	};
+
 	rf-pa1-therm-usr {
 		polling-delay-passive = <0>;
 		polling-delay = <0>;
